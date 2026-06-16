@@ -43,7 +43,7 @@ function processMap() {
 
       if (r >= ROAD_COLOR_RANGE.min && r <= ROAD_COLOR_RANGE.max &&
           g >= ROAD_COLOR_RANGE.min && g <= ROAD_COLOR_RANGE.max &&
-          b >= ROAD_COLOR_RANGE.min && b <= ROAD_COLOR_RANGE.max) {
+          b >= ROAD_COLOR_RANGE.min && b <= ROAD_COLOR_RANGE.max) { 
         roadPositions.push({ x: x / TILE_SIZE, y: y / TILE_SIZE });
       } else {
         nonRoadPositions.push({ x: x / TILE_SIZE, y: y / TILE_SIZE });
@@ -72,7 +72,6 @@ function placeEntities() {
   randomizeButton.disabled = false;
 }
 
-// Temukan posisi terdekat yang bukan jalan
 function findNearestNonRoad(roadTile) {
   let candidates = nonRoadPositions.filter(pos =>
     Math.abs(pos.x - roadTile.x) <= 1 && Math.abs(pos.y - roadTile.y) <= 1
@@ -321,7 +320,7 @@ function createConfetti() {
       }
     }, 4000 + delay * 1000);
   }
-}
+} 
 // END: Animasi selesai
 
 startButton.addEventListener("click", () => {
