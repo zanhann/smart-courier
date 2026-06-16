@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Kurir Pintar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light py-5">
+
+  <div class="container">
+    <div class="row g-4">
+      <!-- Controls Section (Left) -->
+      <div class="col-lg-4 col-md-5">
+        <div class="p-4 bg-white shadow rounded control-panel">
+          <div class="app-header text-center">
+            <h2><i class="fas fa-truck-fast"></i> Simulasi Kurir Pintar</h2>
+          </div>
+          
+          <button id="randomizeButton" class="btn btn-primary w-100 mb-2">
+            <i class="fas fa-random me-2"></i>Acak Posisi
+          </button>
+          <button id="startButton" class="btn btn-success w-100 mb-2" disabled>
+            <i class="fas fa-play me-2"></i>Mulai Pengiriman
+          </button>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-upload"></i></span>
+            <input type="file" id="uploadImage" accept="image/*" class="form-control" aria-describedby="uploadImageHint">
+          </div>
+          <div id="uploadImageHint" class="form-text text-muted mb-3">
+            <small><i class="fas fa-info-circle"></i> Anda dapat mengunggah gambar peta dengan syarat seperti <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#mapRulesModal" class="text-primary">berikut</a>.</small>
+          </div>
+
+          <div class="alert alert-info text-center" id="notification">Menunggu kurir untuk memulai...</div>
+        </div>
+      </div>
+
+      <!-- Canvas Section (Right) -->
+      <div class="col-lg-8 col-md-7 justify-content-center">
+        <div class="p-3 bg-white shadow rounded w-100">
+          <canvas id="gameCanvas" class="border"></canvas>
+          <div id="celebrationContainer" class="celebration-container" style="display: none;"></div>
+          <div id="successMessage" class="success-message" style="display: none;">
+            <h2>Pengiriman Selesai!</h2>
+            <p>Paket telah berhasil diantarkan ke tujuan.</p>
+            <button id="continueButton">Selesai!</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="mapRulesModal" tabindex="-1" aria-labelledby="mapRulesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mapRulesModalLabel">Unggah gambar peta dengan ketentuan berikut</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="bg-light p-3 rounded-3 border-start border-4 border-primary">
+            <ul class="list-group list-group-flush">
+            <li class="list-group-item bg-transparent d-flex align-items-center">
+              <i class="fas fa-ruler-horizontal text-primary me-3"></i>
+              <span>Lebar peta: <strong class="badge bg-primary">1000px</strong> hingga <strong class="badge bg-primary">1500px</strong></span>
+            </li>
+            <li class="list-group-item bg-transparent d-flex align-items-center">
+              <i class="fas fa-ruler-vertical text-primary me-3"></i>
+              <span>Tinggi peta: <strong class="badge bg-primary">700px</strong> hingga <strong class="badge bg-primary">1000px</strong></span>
+            </li>
+            <li class="list-group-item bg-transparent d-flex align-items-center">
+              <i class="fas fa-th text-primary me-3"></i>
+              <span>Ukuran tile: <strong class="badge bg-primary">40px × 40px</strong></span>
+            </li>
+            <li class="list-group-item bg-transparent d-flex align-items-center">
+              <i class="fas fa-road text-primary me-3"></i>
+              <span>Warna jalan: <strong class="badge bg-secondary">abu-abu</strong> 
+              <span class="ms-1 small text-muted">(RGB: 90-90-90 hingga 150-150-150)</span>
+              </span>
+            </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
